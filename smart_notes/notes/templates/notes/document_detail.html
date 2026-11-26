@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>{{ document.title }}</title>
+    </head>
+    <body>
+        <h1>{{ document.title }}</h1>
+        <p><strong>Uploaded:</strong> {{ document.uploaded_at }}</p>
+        <p><strong>Processed:</strong> {{ document.processed }}</p>
+        <hr>
+        <h2>Extracted Text</h2>
+        <pre>{{ document.extracted_text }}</pre>
+
+        {% if summary %}
+        <hr>
+        <h2>Summary</h2>
+        <p>{{ summary.content }}</p>
+        {% endif %}
+
+        {% if error %}
+        <p style="color: red;">{{ error }}</p>
+        {% endif %}
+
+        {% if questions %}
+        <hr>
+        <h2>Quiz Questions</h2>
+        <ol>
+        {% for q in questions %}
+            <li>
+                <strong>{{ q.question}}</strong> ({{ q.difficulty }})<br>
+                <em>Answer: {{ q.answer }}</em>
+            </li>    
+        {% endfor %}    
+        </ol>
+        {% endif %}
+        {% if index_status %}
+        <hr>
+        <p style="color: green;">{{ index_status }}</p>
+        {% endif %}
+        {% if document.chunks.exists %}\
+        <hr>
+        <h2>Ask a Question</h2>
+        <form method="post" action="{% url 'ask_question' document.id %}">
+            {% csrf_token %}
+            <input type="text" name="question" palceholder="Ask something about this document" style="width: 400px;">
+            <input type="submit">Ask</button>
+        </form>
+        {% if question %}
+        <p><strong>Q:</strong> {{ question }}</p>
+        <p><strong>A:</strong> {{ answer }}</p>
+        {% endif %}
+        {% endif %}
+    </body>
+</html>
